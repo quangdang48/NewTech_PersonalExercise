@@ -1,3 +1,3 @@
 # Result
 
-![Alt text](relative%20path/git-resource/image.png?raw=true "Title")
+![Alt text](./git-resource/image.png "Title")
