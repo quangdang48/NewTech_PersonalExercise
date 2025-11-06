@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>CRUD Users</title>
+  </head>
+
+  <body>
+    <h1>CRUD User</h1>
+
+    <!-- Create User -->
+    <h2>Create User</h2>
+    <form action="/post-crud" method="POST">
+      <input name="firstName" type="text" placeholder="First Name" required />
+      <input name="lastName" type="text" placeholder="Last Name" required />
+      <input name="address" type="text" placeholder="Address" required />
+      <button type="submit">Create</button>
+    </form>
+
+    <hr />
+
+    <!-- List Users -->
+    <h2>All Users</h2>
+    <table border="1" cellpadding="10">
+      <tr>
+        <th>ID</th>
+        <th>FirstName</th>
+        <th>LastName</th>
+        <th>Address</th>
+        <th>Actions</th>
+      </tr>
+
+      <% if (users && users.length > 0) { %> <% users.forEach(user => { %>
+      <tr>
+        <td><%= user.id %></td>
+        <td><%= user.firstName %></td>
+        <td><%= user.lastName %></td>
+        <td><%= user.address %></td>
+        <td>
+          <a href="/edit-crud?id=<%= user.id %>">Edit</a> |
+          <a href="/delete-crud?id=<%= user.id %>">Delete</a>
+        </td>
+      </tr>
+      <% }); %> <% } else { %>
+      <tr>
+        <td colspan="5">No users found</td>
+      </tr>
+      <% } %>
+    </table>
+  </body>
+</html>
