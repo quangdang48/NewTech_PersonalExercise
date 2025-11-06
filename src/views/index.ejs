@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <h1>User List</h1>
+    <a href="/users/new">Create User</a>
+    <ul>
+      <% users.forEach(u => { %>
+      <li>
+        <%= u.name %> - <%= u.email %> - <%= u.age %>
+        <a href="/users/<%= u._id %>/edit">Edit</a>
+        <form
+          action="/users/<%= u._id %>?_method=DELETE"
+          method="POST"
+          style="display: inline"
+        >
+          <button type="submit">Delete</button>
+        </form>
+      </li>
+      <% }) %>
+    </ul>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+// views/edit.ejs
+<!DOCTYPE html>
+<html>
+  <body>
+    <h1>Edit User</h1>
+    <form action="/users/<%= user._id %>?_method=PUT" method="POST">
+      <input name="name" value="<%= user.name %>" /> <br />
+      <input name="email" value="<%= user.email %>" /> <br />
+      <input name="age" value="<%= user.age %>" type="number" /> <br />
+      <button type="submit">Update</button>
+    </form>
+  </body>
+</html>
