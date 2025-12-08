@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About - User Management System</title>
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        --success-gradient: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        --info-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        --card-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      * {
+        font-family: 'Poppins', sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        min-height: 100vh;
+      }
+
+      /* Navbar */
+      .navbar {
+        background: var(--primary-gradient) !important;
+        padding: 15px 0;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .navbar-brand {
+        font-weight: 700;
+        font-size: 1.5rem;
+        color: white !important;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .nav-link {
+        color: rgba(255, 255, 255, 0.9) !important;
+        font-weight: 500;
+        padding: 10px 20px !important;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        margin: 0 5px;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        background: rgba(255, 255, 255, 0.2);
+        color: white !important;
+      }
+
+      /* Page Header */
+      .page-header {
+        background: var(--primary-gradient);
+        padding: 80px 0;
+        text-align: center;
+        color: white;
+        margin-bottom: 60px;
+      }
+
+      .page-header h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+      }
+
+      .page-header p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+      }
+
+      /* About Section */
+      .about-section {
+        padding: 40px 0 80px;
+      }
+
+      .about-card {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: var(--card-shadow);
+        margin-bottom: 30px;
+      }
+
+      .about-card h2 {
+        color: #333;
+        font-weight: 600;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .about-card h2 i {
+        background: var(--primary-gradient);
+        color: white;
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .about-card p {
+        color: #6c757d;
+        line-height: 1.8;
+        font-size: 1.05rem;
+      }
+
+      /* Tech Stack */
+      .tech-stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 25px;
+      }
+
+      .tech-item {
+        background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+        padding: 15px 25px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 500;
+        color: #333;
+        transition: all 0.3s ease;
+      }
+
+      .tech-item:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .tech-item i {
+        font-size: 1.5rem;
+      }
+
+      .tech-item.nodejs i {
+        color: #68a063;
+      }
+      .tech-item.express i {
+        color: #000;
+      }
+      .tech-item.mysql i {
+        color: #4479a1;
+      }
+      .tech-item.sequelize i {
+        color: #2379bd;
+      }
+      .tech-item.bootstrap i {
+        color: #7952b3;
+      }
+      .tech-item.docker i {
+        color: #2496ed;
+      }
+
+      /* Developer Card */
+      .developer-card {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: var(--card-shadow);
+        text-align: center;
+      }
+
+      .developer-avatar {
+        width: 150px;
+        height: 150px;
+        background: var(--primary-gradient);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 25px;
+        font-size: 4rem;
+        color: white;
+        font-weight: 700;
+      }
+
+      .developer-name {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 10px;
+      }
+
+      .developer-role {
+        color: #667eea;
+        font-weight: 500;
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+      }
+
+      .developer-bio {
+        color: #6c757d;
+        line-height: 1.8;
+        margin-bottom: 25px;
+      }
+
+      .social-links {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .social-link {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.2rem;
+        transition: all 0.3s ease;
+        text-decoration: none;
+      }
+
+      .social-link.github {
+        background: #333;
+      }
+      .social-link.linkedin {
+        background: #0077b5;
+      }
+      .social-link.email {
+        background: var(--secondary-gradient);
+      }
+
+      .social-link:hover {
+        transform: translateY(-3px);
+        color: white;
+      }
+
+      /* Footer */
+      .footer {
+        background: #1a1a2e;
+        color: white;
+        padding: 40px 0;
+        text-align: center;
+      }
+
+      .footer-text {
+        opacity: 0.8;
+        margin: 0;
+      }
+
+      .footer-heart {
+        color: #f45c43;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" href="/home">
+          <i class="bi bi-database-fill"></i>
+          UserMS
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="/home">
+                <i class="bi bi-house"></i> Home
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/crud">
+                <i class="bi bi-people"></i> Users
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="/about">
+                <i class="bi bi-info-circle"></i> About
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="container">
+        <h1><i class="bi bi-info-circle"></i> About Us</h1>
+        <p>Learn more about this project and the technologies used</p>
+      </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="about-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8">
+            <!-- Project Info -->
+            <div class="about-card">
+              <h2>
+                <i class="bi bi-file-earmark-code"></i>
+                About This Project
+              </h2>
+              <p>
+                This is a User Management System built as part of a learning
+                project for Software Engineering course. The system demonstrates
+                the fundamental CRUD (Create, Read, Update, Delete) operations
+                using modern web technologies.
+              </p>
+              <p>
+                The application follows the MVC (Model-View-Controller)
+                architecture pattern, ensuring clean separation of concerns and
+                maintainable code structure.
+              </p>
+            </div>
+
+            <!-- Tech Stack -->
+            <div class="about-card">
+              <h2>
+                <i class="bi bi-stack"></i>
+                Technology Stack
+              </h2>
+              <p>
+                This project utilizes a modern and robust technology stack for
+                building scalable web applications.
+              </p>
+              <div class="tech-stack">
+                <div class="tech-item nodejs">
+                  <i class="bi bi-hexagon-fill"></i>
+                  Node.js
+                </div>
+                <div class="tech-item express">
+                  <i class="bi bi-hdd-rack"></i>
+                  Express.js
+                </div>
+                <div class="tech-item mysql">
+                  <i class="bi bi-database"></i>
+                  MySQL
+                </div>
+                <div class="tech-item sequelize">
+                  <i class="bi bi-diagram-3"></i>
+                  Sequelize ORM
+                </div>
+                <div class="tech-item bootstrap">
+                  <i class="bi bi-bootstrap"></i>
+                  Bootstrap 5
+                </div>
+                <div class="tech-item docker">
+                  <i class="bi bi-box"></i>
+                  Docker
+                </div>
+              </div>
+            </div>
+
+            <!-- Features -->
+            <div class="about-card">
+              <h2>
+                <i class="bi bi-lightning-charge"></i>
+                Key Features
+              </h2>
+              <ul style="color: #6c757d; line-height: 2.2; font-size: 1.05rem">
+                <li>
+                  <strong>Create Users:</strong> Add new users with first name,
+                  last name, and address
+                </li>
+                <li>
+                  <strong>View Users:</strong> Display all users in a beautiful
+                  responsive table
+                </li>
+                <li>
+                  <strong>Update Users:</strong> Edit existing user information
+                  with ease
+                </li>
+                <li>
+                  <strong>Delete Users:</strong> Remove users with confirmation
+                  dialog
+                </li>
+                <li>
+                  <strong>Responsive Design:</strong> Works seamlessly on all
+                  devices
+                </li>
+                <li>
+                  <strong>Modern UI:</strong> Clean and intuitive user interface
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Developer Card -->
+          <div class="col-lg-4">
+            <div class="developer-card">
+              <div class="developer-avatar">NT</div>
+              <h3 class="developer-name">Nguyen Huu Trung</h3>
+              <p class="developer-role">Full Stack Developer</p>
+              <p class="developer-bio">
+                A passionate developer learning software engineering and
+                building amazing web applications.
+              </p>
+              <div class="social-links">
+                <a href="#" class="social-link github" title="GitHub">
+                  <i class="bi bi-github"></i>
+                </a>
+                <a href="#" class="social-link linkedin" title="LinkedIn">
+                  <i class="bi bi-linkedin"></i>
+                </a>
+                <a href="#" class="social-link email" title="Email">
+                  <i class="bi bi-envelope"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <p class="footer-text">
+          Made with <i class="bi bi-heart-fill footer-heart"></i> by Nguyen Huu
+          Trung | <i class="bi bi-c-circle"></i> 2025 User Management System
+        </p>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

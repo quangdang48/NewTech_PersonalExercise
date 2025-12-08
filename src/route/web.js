@@ -5,9 +5,9 @@ let router = express.Router();
 
 let initWebRoutes = (app) => {
 
-    // ✅ Cách 1: route trực tiếp
+    // ✅ Redirect root to home
     router.get('/', (req, res) => {
-        return res.send('Nguyen Hữu Trung');
+        return res.redirect('/home');
     });
 
     // ✅ Cách 2: gọi controller

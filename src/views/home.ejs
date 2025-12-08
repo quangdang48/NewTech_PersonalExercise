@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home - User Management System</title>
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        --success-gradient: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        --info-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        --card-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      * {
+        font-family: 'Poppins', sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        min-height: 100vh;
+      }
+
+      /* Navbar */
+      .navbar {
+        background: var(--primary-gradient) !important;
+        padding: 15px 0;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .navbar-brand {
+        font-weight: 700;
+        font-size: 1.5rem;
+        color: white !important;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .nav-link {
+        color: rgba(255, 255, 255, 0.9) !important;
+        font-weight: 500;
+        padding: 10px 20px !important;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        margin: 0 5px;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        background: rgba(255, 255, 255, 0.2);
+        color: white !important;
+      }
+
+      /* Hero Section */
+      .hero-section {
+        padding: 100px 0;
+        text-align: center;
+      }
+
+      .hero-title {
+        font-size: 3.5rem;
+        font-weight: 700;
+        background: var(--primary-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 20px;
+      }
+
+      .hero-subtitle {
+        font-size: 1.3rem;
+        color: #6c757d;
+        max-width: 600px;
+        margin: 0 auto 40px;
+      }
+
+      .btn-hero {
+        padding: 15px 40px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .btn-hero-primary {
+        background: var(--primary-gradient);
+        color: white;
+        border: none;
+      }
+
+      .btn-hero-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        color: white;
+      }
+
+      .btn-hero-outline {
+        background: transparent;
+        color: #667eea;
+        border: 2px solid #667eea;
+      }
+
+      .btn-hero-outline:hover {
+        background: #667eea;
+        color: white;
+        transform: translateY(-3px);
+      }
+
+      /* Features Section */
+      .features-section {
+        padding: 80px 0;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 50px;
+        color: #333;
+      }
+
+      .feature-card {
+        background: white;
+        border-radius: 20px;
+        padding: 40px 30px;
+        text-align: center;
+        box-shadow: var(--card-shadow);
+        transition: all 0.3s ease;
+        height: 100%;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+      }
+
+      .feature-icon {
+        width: 80px;
+        height: 80px;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        color: white;
+        margin: 0 auto 25px;
+      }
+
+      .feature-icon.create {
+        background: var(--success-gradient);
+      }
+
+      .feature-icon.read {
+        background: var(--info-gradient);
+      }
+
+      .feature-icon.update {
+        background: var(--secondary-gradient);
+      }
+
+      .feature-icon.delete {
+        background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+      }
+
+      .feature-title {
+        font-size: 1.4rem;
+        font-weight: 600;
+        margin-bottom: 15px;
+        color: #333;
+      }
+
+      .feature-desc {
+        color: #6c757d;
+        line-height: 1.7;
+      }
+
+      /* Stats Section */
+      .stats-section {
+        background: var(--primary-gradient);
+        padding: 60px 0;
+        margin: 60px 0;
+      }
+
+      .stat-item {
+        text-align: center;
+        color: white;
+      }
+
+      .stat-number {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .stat-label {
+        font-size: 1.1rem;
+        opacity: 0.9;
+      }
+
+      /* Footer */
+      .footer {
+        background: #1a1a2e;
+        color: white;
+        padding: 40px 0;
+        text-align: center;
+      }
+
+      .footer-text {
+        opacity: 0.8;
+        margin: 0;
+      }
+
+      .footer-heart {
+        color: #f45c43;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" href="/home">
+          <i class="bi bi-database-fill"></i>
+          UserMS
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="/home">
+                <i class="bi bi-house"></i> Home
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/crud">
+                <i class="bi bi-people"></i> Users
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/about">
+                <i class="bi bi-info-circle"></i> About
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container">
+        <h1 class="hero-title">User Management System</h1>
+        <p class="hero-subtitle">
+          A powerful and intuitive system to manage your users efficiently.
+          Create, Read, Update, and Delete with ease.
+        </p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+          <a href="/crud" class="btn-hero btn-hero-primary">
+            <i class="bi bi-rocket-takeoff"></i> Get Started
+          </a>
+          <a href="/about" class="btn-hero btn-hero-outline">
+            <i class="bi bi-info-circle"></i> Learn More
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+      <div class="container">
+        <h2 class="section-title">CRUD Operations</h2>
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6">
+            <div class="feature-card">
+              <div class="feature-icon create">
+                <i class="bi bi-plus-circle"></i>
+              </div>
+              <h3 class="feature-title">Create</h3>
+              <p class="feature-desc">
+                Add new users to the system with all their details including
+                name and address.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="feature-card">
+              <div class="feature-icon read">
+                <i class="bi bi-eye"></i>
+              </div>
+              <h3 class="feature-title">Read</h3>
+              <p class="feature-desc">
+                View all users in a beautiful table format with easy navigation.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="feature-card">
+              <div class="feature-icon update">
+                <i class="bi bi-pencil-square"></i>
+              </div>
+              <h3 class="feature-title">Update</h3>
+              <p class="feature-desc">
+                Edit user information anytime with a user-friendly interface.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="feature-card">
+              <div class="feature-icon delete">
+                <i class="bi bi-trash"></i>
+              </div>
+              <h3 class="feature-title">Delete</h3>
+              <p class="feature-desc">
+                Remove users from the system safely with confirmation prompts.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4">
+            <div class="stat-item">
+              <div class="stat-number">
+                <i class="bi bi-lightning"></i>
+              </div>
+              <div class="stat-label">Fast & Efficient</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="stat-item">
+              <div class="stat-number">
+                <i class="bi bi-shield-check"></i>
+              </div>
+              <div class="stat-label">Secure System</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="stat-item">
+              <div class="stat-number">
+                <i class="bi bi-phone"></i>
+              </div>
+              <div class="stat-label">Responsive Design</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <p class="footer-text">
+          Made with <i class="bi bi-heart-fill footer-heart"></i> by Nguyen Huu
+          Trung | <i class="bi bi-c-circle"></i> 2025 User Management System
+        </p>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

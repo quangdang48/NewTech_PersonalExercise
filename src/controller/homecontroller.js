@@ -2,11 +2,11 @@ import userService from "../services/user_service.js";
 
 class HomeController {
     async getHomePage(req, res) {
-        return res.send("Home Page");
+        return res.render("home.ejs");
     }
 
     async getAboutPage(req, res) {
-        return res.send("About Page");
+        return res.render("about.ejs");
     }
 
     async getCRUD(req, res) {
@@ -15,8 +15,8 @@ class HomeController {
     }
 
     async postCRUD(req, res) {
-        const result = await userService.createUser(req.body);
-        return res.json(result);
+        await userService.createUser(req.body);
+        return res.redirect("/crud");
     }
 
     async getFindAllCrud(req, res) {
@@ -27,18 +27,18 @@ class HomeController {
     async getEditCRUD(req, res) {
         const userId = req.query.id;
         const user = await userService.getUserById(userId);
-        return res.json(user);
+        return res.render("edit.ejs", { user: user });
     }
 
     async putCRUD(req, res) {
-        const result = await userService.updateUser(req.body);
-        return res.json(result);
+        await userService.updateUser(req.body);
+        return res.redirect("/crud");
     }
 
     async deleteCRUD(req, res) {
         const id = req.query.id;
-        const result = await userService.deleteUser(id);
-        return res.json(result);
+        await userService.deleteUser(id);
+        return res.redirect("/crud");
     }
 }
 
