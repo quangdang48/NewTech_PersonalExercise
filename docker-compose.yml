@@ -1,0 +1,14 @@
+version: "3.8"
+
+services:
+  mysql:
+    image: bitnami/mysql:9.3
+    container_name: mysql_dev
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: "root"
+      MYSQL_DATABASE: "testdb"
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./mysql_data:/var/lib/mysql

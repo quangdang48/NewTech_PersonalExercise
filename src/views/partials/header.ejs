@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      <%= typeof title !== 'undefined' ? title : 'User Management' %>
+    </title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="/" class="navbar-brand">👥 User Management</a>
+      <ul class="nav-links">
+        <li>
+          <a
+            href="/"
+            class="<%= typeof page !== 'undefined' && page === 'home' ? 'active' : '' %>"
+            >🏠 Trang chủ</a
+          >
+        </li>
+        <li>
+          <a
+            href="/users"
+            class="<%= typeof page !== 'undefined' && page === 'users' ? 'active' : '' %>"
+            >📋 Danh sách</a
+          >
+        </li>
+        <li>
+          <a
+            href="/users/create"
+            class="<%= typeof page !== 'undefined' && page === 'create' ? 'active' : '' %>"
+            >➕ Thêm mới</a
+          >
+        </li>
+      </ul>
+    </nav>
+    <div class="container fade-in"></div>
+  </body>
+</html>

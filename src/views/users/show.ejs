@@ -1,0 +1,66 @@
+<%- include('../partials/header', { title: 'Chi tiết người dùng', page: 'users'
+}) %>
+
+<div class="card">
+  <div class="card-header">
+    <h1>👤 Chi tiết người dùng</h1>
+    <span class="badge badge-primary">#<%= user.id %></span>
+  </div>
+  <div class="card-body">
+    <div class="d-flex align-center gap-2 mb-4">
+      <div
+        class="user-avatar"
+        style="width: 80px; height: 80px; font-size: 2rem"
+      >
+        <%= user.name.charAt(0).toUpperCase() %>
+      </div>
+      <div>
+        <h2 style="margin-bottom: 0.25rem"><%= user.name %></h2>
+        <p style="color: var(--gray-500); margin: 0"><%= user.email %></p>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon primary">🆔</div>
+        <div class="stat-info">
+          <h3>#<%= user.id %></h3>
+          <p>ID người dùng</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon primary">👤</div>
+        <div class="stat-info">
+          <h3><%= user.name %></h3>
+          <p>Họ và tên</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon primary">📧</div>
+        <div class="stat-info">
+          <h3 style="font-size: 1rem; word-break: break-all">
+            <%= user.email %>
+          </h3>
+          <p>Email</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions mt-4">
+      <a href="/users/edit/<%= user.id %>" class="btn btn-warning">
+        ✏️ Chỉnh sửa
+      </a>
+      <a href="/users" class="btn btn-secondary"> ↩️ Quay lại danh sách </a>
+      <form
+        action="/users/delete/<%= user.id %>"
+        method="POST"
+        style="display: inline; margin-left: auto"
+        onsubmit="return confirmDelete(event, '<%= user.name %>')"
+      >
+        <button type="submit" class="btn btn-danger">🗑️ Xóa người dùng</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,6 +1,62 @@
-<h1>Edit User</h1>
-<form method="POST" action="/users/edit/<%= user.id %>">
-  <input type="text" name="name" value="<%= user.name %>" required />
-  <input type="email" name="email" value="<%= user.email %>" required />
-  <button type="submit">Update</button>
-</form>
+<%- include('../partials/header', { title: 'Chỉnh sửa người dùng', page: 'users'
+}) %> <% if (typeof error !== 'undefined' && error) { %>
+<div class="alert alert-danger">
+  <span>❌</span>
+  <%= error %>
+</div>
+<% } %>
+
+<div class="card">
+  <div class="card-header">
+    <h1>✏️ Chỉnh sửa người dùng</h1>
+    <span class="badge badge-primary">#<%= user.id %></span>
+  </div>
+  <div class="card-body">
+    <form method="POST" action="/users/edit/<%= user.id %>">
+      <div class="form-group">
+        <label class="form-label" for="name">👤 Họ và tên</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          class="form-control"
+          placeholder="Nhập họ và tên..."
+          value="<%= user.name %>"
+          required
+          minlength="2"
+          maxlength="100"
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">📧 Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          class="form-control"
+          placeholder="Nhập địa chỉ email..."
+          value="<%= user.email %>"
+          required
+        />
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-warning">💾 Cập nhật</button>
+        <a href="/users" class="btn btn-secondary"> ↩️ Quay lại </a>
+        <form
+          action="/users/delete/<%= user.id %>"
+          method="POST"
+          style="display: inline; margin-left: auto"
+          onsubmit="return confirmDelete(event, '<%= user.name %>')"
+        >
+          <button type="submit" class="btn btn-danger">
+            🗑️ Xóa người dùng
+          </button>
+        </form>
+      </div>
+    </form>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

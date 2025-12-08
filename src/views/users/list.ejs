@@ -1,17 +1,94 @@
-<h1>User List</h1>
-<a href="/users/create">Create New User</a>
-<ul>
-  <% users.forEach(user => { %>
-  <li>
-    <%= user.name %> - <%= user.email %>
-    <form
-      action="/users/delete/<%= user.id %>"
-      method="POST"
-      style="display: inline"
-    >
-      <button type="submit">Delete</button>
-    </form>
-    <a href="/users/edit/<%= user.id %>">Edit</a>
-  </li>
-  <% }) %>
-</ul>
+<%- include('../partials/header', { title: 'Danh sách người dùng', page: 'users'
+}) %> <% if (typeof message !== 'undefined' && message) { %>
+<div class="alert alert-<%= messageType || 'success' %>">
+  <span
+    ><%= messageType === 'success' ? '✅' : messageType === 'danger' ? '❌' :
+    'ℹ️' %></span
+  >
+  <%= message %>
+</div>
+<% } %>
+
+<div class="card">
+  <div class="card-header">
+    <h1>📋 Danh sách người dùng</h1>
+    <a href="/users/create" class="btn btn-success"> ➕ Thêm mới </a>
+  </div>
+  <div class="card-body">
+    <% if (users && users.length > 0) { %>
+    <div class="table-responsive">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Người dùng</th>
+            <th>Email</th>
+            <th class="text-right">Thao tác</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% users.forEach(function(user) { %>
+          <tr>
+            <td>
+              <span class="badge badge-primary">#<%= user.id %></span>
+            </td>
+            <td>
+              <div class="d-flex align-center gap-1">
+                <div class="user-avatar">
+                  <%= user.name.charAt(0).toUpperCase() %>
+                </div>
+                <strong><%= user.name %></strong>
+              </div>
+            </td>
+            <td><%= user.email %></td>
+            <td>
+              <div class="actions" style="justify-content: flex-end">
+                <a
+                  href="/users/<%= user.id %>"
+                  class="btn btn-sm btn-primary"
+                  title="Xem chi tiết"
+                >
+                  👁️ Xem
+                </a>
+                <a
+                  href="/users/edit/<%= user.id %>"
+                  class="btn btn-sm btn-warning"
+                  title="Chỉnh sửa"
+                >
+                  ✏️ Sửa
+                </a>
+                <form
+                  action="/users/delete/<%= user.id %>"
+                  method="POST"
+                  style="display: inline"
+                  onsubmit="return confirmDelete(event, '<%= user.name %>')"
+                >
+                  <button
+                    type="submit"
+                    class="btn btn-sm btn-danger"
+                    title="Xóa"
+                  >
+                    🗑️ Xóa
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+    <% } else { %>
+    <div class="empty-state">
+      <div class="empty-state-icon">📭</div>
+      <h3>Chưa có người dùng nào</h3>
+      <p>Bắt đầu bằng cách thêm người dùng đầu tiên</p>
+      <a href="/users/create" class="btn btn-primary">
+        ➕ Thêm người dùng mới
+      </a>
+    </div>
+    <% } %>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

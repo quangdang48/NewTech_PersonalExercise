@@ -1,0 +1,27 @@
+    </div>
+    <script>
+        // Confirm delete
+        function confirmDelete(event, userName) {
+            if (!confirm(`Bạn có chắc chắn muốn xóa người dùng "${userName}"?`)) {
+                event.preventDefault();
+                return false;
+            }
+            return true;
+        }
+
+        // Auto hide alerts after 3 seconds
+        document.addEventListener('DOMContentLoaded', function() {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(function(alert) {
+                setTimeout(function() {
+                    alert.style.opacity = '0';
+                    alert.style.transform = 'translateY(-10px)';
+                    setTimeout(function() {
+                        alert.remove();
+                    }, 300);
+                }, 3000);
+            });
+        });
+    </script>
+</body>
+</html>

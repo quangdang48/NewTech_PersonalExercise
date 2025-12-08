@@ -1,2 +1,38 @@
-<h1>Welcome</h1>
-<a href="/users">Go to Users</a>
+<%- include('partials/header', { title: 'Trang chủ - User Management', page:
+'home' }) %>
+
+<div class="hero">
+  <div class="hero-icon">👥</div>
+  <h1>Hệ thống Quản lý Người dùng</h1>
+  <p>Ứng dụng CRUD hoàn chỉnh với Node.js, Express, TypeScript, MySQL và EJS</p>
+  <div class="hero-actions">
+    <a href="/users" class="btn btn-primary"> 📋 Xem danh sách </a>
+    <a href="/users/create" class="btn btn-success"> ➕ Thêm người dùng </a>
+  </div>
+</div>
+
+<div class="stats-grid mt-4">
+  <div class="stat-card">
+    <div class="stat-icon primary">📊</div>
+    <div class="stat-info">
+      <h3><%= typeof userCount !== 'undefined' ? userCount : 0 %></h3>
+      <p>Tổng người dùng</p>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon primary">✨</div>
+    <div class="stat-info">
+      <h3>CRUD</h3>
+      <p>Đầy đủ chức năng</p>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon primary">🚀</div>
+    <div class="stat-info">
+      <h3>TypeScript</h3>
+      <p>An toàn kiểu dữ liệu</p>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
